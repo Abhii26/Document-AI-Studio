@@ -1,0 +1,62 @@
+MILESTONE 2 TEST RESULTS  (sandbox: 1 CPU, 3 GB RAM, no GPU; registry.ollama.ai and huggingface.co unreachable)
+==========================================================================================================
+
+A. REAL MODEL INFERENCE (glm-ocr:latest, qwen3.5:9b)
+   NOT RUN.  Weights cannot be downloaded here (registry unreachable) and qwen3.5:9b (~6.6 GB) cannot fit in 3 GB RAM.
+   => No OCR accuracy, speed or quality number exists for either model. None is claimed.
+   Harness to measure it on your machine: backend/tests/real_models/run_real_model_checks.py (CER/WER vs ground truth).
+   (Run here with models absent: it correctly refused with "Not ready: Missing models ...".)
+
+B. REAL OLLAMA SERVER v0.40.19, no models installed (opt-in suite, DAS_REAL_OLLAMA=1)        6 passed
+   PASS  server status/version; empty model inventory; empty /api/ps
+   PASS  real 404 error bodies for /api/show and /api/chat ("model 'glm-ocr:latest' not found") map to ModelNotInstalled
+   PASS  ensure_ready() tells the user exactly how to install a missing model
+   PASS  /api/engine reports both models missing; POST /api/jobs refuses with the `ollama pull` instruction
+   PASS  a native (TXT) job completes while the real Ollama has no models
+   PASS  a failed model download (registry unreachable) is reported as an error event, not an exception
+   These do NOT exercise inference.
+
+C. STUB OLLAMA SERVER (tests/fake_ollama.py: canned text, NO recognition)                     28 passed
+   Verifies request formats, pipeline logic and records only. NOT evidence of OCR quality.
+   PASS  GLM-OCR request: only the fixed prompt "Text Recognition:", PNG image, no `think`, temperature 0, no presence_penalty
+   PASS  Qwen request: think=false, temperature 0, presence_penalty 0, transcription prompt with [illegible] rule, language hint
+   PASS  Qwen reasoning-only reply is an error (not silently empty text)
+   PASS  mixed PDF: only the scanned page reaches a model; digital pages native; page counts recorded (3)
+   PASS  scanned PDF pages processed sequentially, in order
+   PASS  DOCX/MD/TXT/digital PDF complete with Ollama completely unreachable
+   PASS  blank page skipped without a model call
+   PASS  automatic escalation GLM -> Qwen with unload of GLM BEFORE Qwen is used; escalation sticks for later pages
+   PASS  escalation impossible (model missing) keeps the first result with a warning
+   PASS  insufficient RAM -> clean failure with suggestion; RAM check counts memory freed by unloading the other model
+   PASS  transient failure retried once; persistent failure marks page failed (with out-of-memory hint)
+   PASS  one failed page -> job "partial"; Ollama memory error -> fatal, not retried
+   PASS  model lacking vision capability rejected; truncated output flagged; timeout -> page failed
+   PASS  cancellation of a running job
+   PASS  low_resource unloads the model after the job, balanced keeps it; profile values reach the model request
+   PASS  preflight 409s (missing model / Ollama down), bad requests, corrupt PDF 422, Origin guard on /api/jobs
+   PASS  delete job removes outputs and page rows; error classification
+
+D. REAL LIBRARIES, no model needed                                                           31 passed
+   PASS  OpenCV: deskew recovers a 4 deg rotation; clean pages untouched; noisy page denoised; never upscaled;
+         downscale to max side; margin crop; blank detection; low-resolution warning; PNG output decodable
+   PASS  PyMuPDF: digital / scanned / mixed PDFs route to pipelines A / B / C per page; render; page limit; corrupt file
+   PASS  Pillow: multi-frame TIFF page count; EXIF orientation honoured; corrupt image -> clean error
+   PASS  Docling (docling-slim 2.156) really parsed a DOCX (test asserts parser == "docling"), keeping heading and table content
+   PASS  python-docx fallback reports itself honestly; corrupt DOCX; Markdown unchanged + heading count; TXT encodings
+   PASS  originals never modified (SHA-256 before/after)
+   PASS  .env loading (file read, real env overrides, defaults, bad value error, remote Ollama rejected, relative paths,
+         .env.example parses); v1->v2 SQLite migration keeps rows; CER/WER known values
+
+E. CARRIED OVER FROM MILESTONE 1 (still passing)                                             30 passed
+   security (Host/Origin), hardware detection, storage, upload validation, basics.
+
+FULL DEFAULT SUITE:  90 passed, 6 skipped (the opt-in real-Ollama suite in B, which passed 6/6 when enabled)
+FRONTEND:            npm run build (tsc --noEmit + vite build) passed, 1878 modules, no TypeScript errors
+LIVE E2E (start.sh + real Ollama without models + Vite proxy + stop.sh):
+   PASS  engine reports both models missing; image job refused with install instruction
+   PASS  TXT job completed via native path, result retrievable (pipeline A, parser "text")
+   PASS  forged Origin on POST /api/jobs and forged Host both 403
+   PASS  stop.sh stopped both servers; uploads and outputs kept
+
+NOT TESTED: any real inference; Docling PDF pipeline (needs PyTorch + Hugging Face models); real GPU; browser-rendered UI;
+            setup.sh end to end; Windows; multi-hour/very large documents; CPU timing of real models.
