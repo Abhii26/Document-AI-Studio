@@ -4,9 +4,11 @@
 
 Document AI Studio combines document parsing, image preprocessing, OCR models, and a clean web interface to help users upload, process, and manage documents.
 
-\<p align="center">   \<img src="assets/readme/dashboard.png" alt="Document AI Studio Dashboard" width="100%"> \</p>
+![Document AI Studio Dashboard](assets/readme/dashboard.png)
 
-\<p align="center">   \<b>Python · FastAPI · React · TypeScript · Ollama · OpenCV\</b> \</p>
+<p align="center">
+  **Python · FastAPI · React · TypeScript · Ollama · OpenCV**
+</p>
 
 ---
 
@@ -31,71 +33,57 @@ The application uses local Ollama models for image-based OCR, keeping document p
 - **Model management:** Check model availability and manage model downloads through the application.
 - **Local storage:** Uses SQLite for application metadata and local files for document outputs.
 
+---
+
 ## Screenshots
 
 ### 1. Dashboard
 
 The main dashboard provides an overview of document processing and application status.
 
-\<p align="center">
-&#x20; \<img src="assets/readme/dashboard.png" width="100%" alt="Dashboard">
-\</p>
+![Dashboard](assets/readme/dashboard.png)
 
 ### 2. Document Upload
 
 Upload supported documents and choose the appropriate OCR processing mode.
 
-\<p align="center">
-&#x20; \<img src="assets/readme/document-upload.png" width="100%" alt="Document Upload">
-\</p>
+![Document Upload](assets/readme/document-upload.png)
 
 ### 3. Processing History
 
 Track document processing jobs and access their results.
 
-\<p align="center">
-&#x20; \<img src="assets/readme/processing-history.png" width="100%" alt="Processing History">
-\</p>
+![Processing History](assets/readme/processing-history.png)
 
 ### 4. Extracted Text
 
 Review the text extracted from processed documents.
 
-\<p align="center">
-&#x20; \<img src="assets/readme/extracted-text.png" width="100%" alt="Extracted Text">
-\</p>
+![Extracted Text](assets/readme/extracted-text.png)
 
 ### 5. Model Manager
 
 Manage the OCR models used by the application.
 
-\<p align="center">
-&#x20; \<img src="assets/readme/model-manager.png" width="100%" alt="Model Manager">
-\</p>
+![Model Manager](assets/readme/model-manager.png)
 
 ### 6. Stored Document Data
 
 View stored document information.
 
-\<p align="center">
-&#x20; \<img src="assets/readme/document-stored-data.png" width="100%" alt="Stored Document Data">
-\</p>
+![Stored Document Data](assets/readme/document-stored-data.png)
 
 ### 7. Hardware & Runtime
 
 Inspect hardware information and runtime resources.
 
-\<p align="center">
-&#x20; \<img src="assets/readme/hardware-runtime.png" width="100%" alt="Hardware and Runtime">
-\</p>
+![Hardware and Runtime](assets/readme/hardware-runtime.png)
 
 ### 8. Settings
 
 Configure application settings and manage local application data.
 
-\<p align="center">
-&#x20; \<img src="assets/readme/settings.png" width="100%" alt="Settings">
-\</p>
+![Settings](assets/readme/settings.png)
 
 ---
 
@@ -111,11 +99,11 @@ Configure application settings and manage local application data.
 
 ### Processing Modes
 
-| Mode               | Model / Method                                     |
-| ------------------ | -------------------------------------------------- |
-| Automatic          | GLM-OCR first, with Qwen3.5 escalation when needed |
-| Printed / Document | GLM-OCR                                            |
-| Handwriting        | Qwen3.5                                            |
+| Mode | Model / Method |
+|---|---|
+| Automatic | GLM-OCR first, with Qwen3.5 escalation when needed |
+| Printed / Document | GLM-OCR |
+| Handwriting | Qwen3.5 |
 
 Digital PDF pages, DOCX, Markdown, and TXT do not require an OCR model when their text can be extracted directly.
 
@@ -123,18 +111,18 @@ Digital PDF pages, DOCX, Markdown, and TXT do not require an OCR model when thei
 
 ## Technology Stack
 
-| Component         | Technologies            |
-| ----------------- | ----------------------- |
-| Backend           | Python, FastAPI         |
-| Frontend          | React, TypeScript, Vite |
-| Styling           | Tailwind CSS            |
-| Database          | SQLite, SQLAlchemy      |
-| OCR Runtime       | Ollama                  |
-| OCR Models        | GLM-OCR, Qwen3.5        |
-| Image Processing  | OpenCV, Pillow, NumPy   |
-| PDF Processing    | PyMuPDF                 |
-| Document Parsing  | Docling, python-docx    |
-| API Communication | HTTPX                   |
+| Component | Technologies |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | React, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Database | SQLite, SQLAlchemy |
+| OCR Runtime | Ollama |
+| OCR Models | GLM-OCR, Qwen3.5 |
+| Image Processing | OpenCV, Pillow, NumPy |
+| PDF Processing | PyMuPDF |
+| Document Parsing | Docling, python-docx |
+| API Communication | HTTPX |
 
 ---
 
@@ -167,12 +155,22 @@ Document-AI-Studio/
 │
 ├── assets/
 │   └── readme/
+│       ├── dashboard.png
+│       ├── document-upload.png
+│       ├── processing-history.png
+│       ├── extracted-text.png
+│       ├── model-manager.png
+│       ├── document-stored-data.png
+│       ├── hardware-runtime.png
+│       └── settings.png
 │
 ├── .env.example
 ├── .gitignore
 ├── README.md
 └── LOCAL_PRIVACY.md
 ```
+
+---
 
 ## Installation & Setup
 
@@ -184,16 +182,16 @@ Document-AI-Studio/
 - Ollama for scanned-document and image OCR
 - Sufficient memory and disk space for the selected OCR models
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Abhii26/Document-AI-Studio.git
 cd Document-AI-Studio
 ```
 
-### 2. Backend setup
+### 2. Backend Setup
 
-Create and activate a virtual environment.
+Create and activate a virtual environment from the project root.
 
 **Windows PowerShell:**
 
@@ -217,11 +215,11 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8000
 
 Backend API documentation:
 
-`http://127.0.0.1:8000/docs`
+[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
-### 3. Frontend setup
+### 3. Frontend Setup
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```powershell
 cd frontend
@@ -231,9 +229,9 @@ npm run dev
 
 Open the application:
 
-`http://127.0.0.1:5173`
+[http://127.0.0.1:5173](http://127.0.0.1:5173)
 
-### 4. Configure Ollama models
+### 4. Configure Ollama Models
 
 Install Ollama and pull the models required for your selected processing modes:
 
@@ -252,21 +250,21 @@ The models can also be managed through the application's Model Manager.
 
 Run backend tests:
 
-```bash
+```powershell
 cd backend
 python -m pytest -v
 ```
 
 Build the frontend:
 
-```bash
+```powershell
 cd frontend
 npm run build
 ```
 
 For real-model accuracy evaluation, use the provided harness:
 
-```bash
+```powershell
 cd backend
 python tests/real_models/run_real_model_checks.py
 ```
@@ -318,6 +316,6 @@ See [LOCAL_PRIVACY.md](LOCAL_PRIVACY.md) for more details.
 
 ---
 
-\<p align="center">
-&#x20; Built with Python, FastAPI, React, and Ollama.
-\</p>
+<p align="center">
+  Built with Python, FastAPI, React, and Ollama.
+</p>
